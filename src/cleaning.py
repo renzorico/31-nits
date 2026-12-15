@@ -79,7 +79,10 @@ def regional_licence(value: object) -> str:
     """
     text = _section(value, REGIONAL_SECTION)
     if not text:
-        return "missing"
+        # Some Barcelona listings show their HUT number only inside the
+        # national code: that is still a tourist-flat licence on display,
+        # not a missing one.
+        return "tourist_flat" if _national_hut_number(value) else "missing"
     if TOURIST_FLAT_CODE.search(text):
         return "tourist_flat"  # e.g. Barcelona's HUT licence
     if HOTEL_CODE.search(text):
@@ -107,11 +110,25 @@ def hut_number(value: object) -> str | None:
     return match.group(1).lstrip("0") or "0" if match else None
 
 
+# In the national section the HUT number is glued to the NRUA code and is
+# often followed by more digits, so only its first six digits are read
+# (every regional HUTB number in the data has exactly six).
+NATIONAL_HUT_NUMBER = re.compile(r"hutb-?(\d{6})", re.IGNORECASE)
+
+
+def _national_hut_number(value: object) -> str | None:
+    """Six-digit HUTB number inside the national section, or None."""
+    match = NATIONAL_HUT_NUMBER.search(_section(value, NATIONAL_SECTION) or "")
+    return (match.group(1).lstrip("0") or "0") if match else None
+
+
 def listing_hut_number(value: object) -> str | None:
-    """HUT number from a listing's REGIONAL section only. In the national
-    section the HUT number is glued to the NRUA code with no separator, so
-    neighbouring digits get absorbed and the number no longer matches."""
-    return hut_number(_section(value, REGIONAL_SECTION))
+    """HUT number a listing shows: from the REGIONAL section, or, when that
+    section is absent, the six-digit HUTB number in the national section.
+    When both exist the regional one wins, even if they differ."""
+    if _section(value, REGIONAL_SECTION):
+        return hut_number(_section(value, REGIONAL_SECTION))
+    return _national_hut_number(value)
 
 
 def national_licence(value: object) -> str:

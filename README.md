@@ -54,9 +54,9 @@ zero**, so the data cannot distinguish Barcelona's gap from any other city's,
 including cities where the Catalan law does not apply. That neither supports
 nor rules out an effect of the law.
 
-**4. Most licence numbers shown exist in the register.** 83.5–86.0% of the
+**4. Most licence numbers shown exist in the register.** 84.8–86.6% of the
 distinct HUT numbers on listings with open dates are in the register quarter
-nearest to each snapshot. 37–49% of the register's numbers are displayed on at
+nearest to each snapshot. 39–50% of the register's numbers are displayed on at
 least one such listing. That is displayed-number coverage, not "the share of
 licensed flats on Airbnb". The register has not shrunk ahead of the 2028
 deadline (10,514 to 10,730 records, 2025 Q1 – 2026 Q3).
@@ -86,7 +86,10 @@ month). The timing is shown; the cause is not.
 - **Suspicious numbers get a root cause before a sentence.** A first pass found
   only 60% of licence numbers matching the register; the cause was parsing
   (in the national code the HUT number is glued to other digits). Read from the
-  regional field, the match is 86%, and a test pins it.
+  regional field, or as the first six digits after HUTB in the national code
+  when there is no regional field, the match is 85–87%, and tests pin it. A
+  later audit found that skipping the national code had hidden 1,535 listings'
+  numbers in Dec 2025, which made the register coverage look like it was rising.
 - **One population, one definition.** Aligning the notebooks with the site's
   population changed findings: "the phase-out reaches larger accounts more" was
   +21.7 points when listings with no open dates were counted and is +1.5
@@ -118,7 +121,7 @@ Catalonia and the rest of Spain, so each has its jurisdiction.
 | Rent limit in stressed zones (Ley 12/2023, LAU art. 17.6–7) | Barcelona's zone, from 16 Mar 2024, extended Oct 2026 | A new lease cannot exceed the last rent of the previous five years (+10% in listed cases); large landlords are limited by the reference index | The timing of rent changes, not their cause |
 | Limit extended to seasonal lets (Llei 11/2025; challenged, admitted 9 Jun 2026) | Catalonia, from 1 Jan 2026 | A seasonal let not for exclusively holiday or leisure use counts as a housing lease | Listings around the 31-night line, and how they changed after January |
 | Owners' vote on tourist use (Catalan Civil Code art. 553-26.2.a) | Catalonia (Barcelona) | Changing a community's statutes needs 4/5 of owners and 4/5 of shares | Nothing directly: no building-level data |
-| Owners' approval of tourist lets (LPH arts. 5.3 and 17.12, LO 1/2025) | Rest of Spain (Madrid, Valencia, Málaga, Sevilla), from 3 Apr 2025 | New tourist lets need prior approval, adopted by 3/5 of owners and shares | Nothing directly: no building-level data |
+| Owners' approval of tourist lets (LPH arts. 7.3 and 17.12, LO 1/2025) | Rest of Spain (Madrid, Valencia, Málaga, Sevilla), from 3 Apr 2025 | New tourist lets need prior approval, adopted by 3/5 of owners and shares | Nothing directly: no building-level data |
 
 After the data: Real Decreto-ley 29/2026 (published 7 Oct 2026) amends the
 national tenancy law on temporary and room rentals. It post-dates every

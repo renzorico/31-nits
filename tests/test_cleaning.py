@@ -129,7 +129,16 @@ def test_hut_number_matches_register_format():
     assert cleaning.hut_number(REGIONAL + "Exempt - seasonal rental") is None
 
 
-def test_listing_hut_number_ignores_national_section():
-    glued = NATIONAL + "ESFCTU0000080190000123450000000000HUTB-0123456789"
-    assert cleaning.listing_hut_number(glued) is None
+def test_listing_hut_number_prefers_regional_section():
+    glued = NATIONAL + "ESFCTU0000080190000123450000000000HUTB-0987654321"
     assert cleaning.listing_hut_number(REGIONAL + "HUTB-012345" + GAP + glued) == "12345"
+    # A regional answer without a number is not overridden by the national one.
+    assert cleaning.listing_hut_number(REGIONAL + "Exempt" + GAP + glued) is None
+
+
+def test_national_only_hut_number_reads_six_digits():
+    glued = NATIONAL + "ESFCTU0000080190000123450000000000HUTB-0123456789"
+    assert cleaning.listing_hut_number(glued) == "12345"
+    assert cleaning.regional_licence(glued) == "tourist_flat"
+    # An NRUA code with no HUT number stays missing.
+    assert cleaning.regional_licence(NATIONAL + "ESHFTU00000801") == "missing"
