@@ -72,7 +72,7 @@ POLICY_LEVERS = {
         ),
         "exceptions": [
             "Owners can request one extension of up to 5 more years, after "
-            "year 4 and before the period ends (transitional provision 1.2).",
+            "year 4 and before the period ends (second transitional provision, para. 2).",
         ],
         "law": "Decret llei 3/2023, de 7 de novembre (DOGC 9036, 8 Nov 2023)",
         "applies_from": "2023-11-09",
@@ -245,7 +245,7 @@ POLICY_LEVERS = {
             "A new tourist let needs the community's prior express approval. "
             "Approving, limiting, conditioning or prohibiting tourist lets "
             "takes 3/5 of the owners who also hold 3/5 of the shares "
-            "(LPH arts. 5.3 and 17.12, as amended by LO 1/2025)."
+            "(LPH arts. 7.3 and 17.12, as amended by LO 1/2025)."
         ),
         "exceptions": [
             "Lets already operating before 3 Apr 2025 under the tourist "
@@ -321,7 +321,7 @@ LEVER_I18N = {
             ),
             "exceptions": [
                 "Los propietarios pueden pedir una única prórroga de hasta 5 años más, después del cuarto "
-                "año y antes de que acabe el plazo (disposición transitoria 1.2).",
+                "año y antes de que acabe el plazo (disposición transitoria segunda, apartado 2).",
             ],
             "status": (
                 "Vigente. Convalidado por el Parlament de Catalunya el 20 dic. 2023; el recurso de "
@@ -349,7 +349,7 @@ LEVER_I18N = {
             ),
             "exceptions": [
                 "Els propietaris poden demanar una única pròrroga de fins a 5 anys més, després del quart "
-                "any i abans que acabi el termini (disposició transitòria 1.2).",
+                "any i abans que acabi el termini (disposició transitòria segona, apartat 2).",
             ],
             "status": (
                 "Vigent. Convalidat pel Parlament de Catalunya el 20 des. 2023; el recurs "
@@ -536,7 +536,7 @@ LEVER_I18N = {
             "rule": (
                 "Un nuevo alquiler turístico necesita la aprobación previa y expresa de la comunidad. "
                 "Aprobar, limitar, condicionar o prohibir los alquileres turísticos requiere 3/5 de los "
-                "propietarios que representen también 3/5 de las cuotas (LPH arts. 5.3 y 17.12, en la "
+                "propietarios que representen también 3/5 de las cuotas (LPH arts. 7.3 y 17.12, en la "
                 "redacción de la LO 1/2025)."
             ),
             "exceptions": [
@@ -554,7 +554,7 @@ LEVER_I18N = {
             "rule": (
                 "Un nou lloguer turístic necessita l'aprovació prèvia i expressa de la comunitat. Aprovar, "
                 "limitar, condicionar o prohibir els lloguers turístics requereix 3/5 dels propietaris que "
-                "representin també 3/5 de les quotes (LPH arts. 5.3 i 17.12, en la redacció de la LO 1/2025)."
+                "representin també 3/5 de les quotes (LPH arts. 7.3 i 17.12, en la redacció de la LO 1/2025)."
             ),
             "exceptions": [
                 "Els lloguers que ja funcionaven abans del 3 abr. 2025 d'acord amb la normativa turística "
