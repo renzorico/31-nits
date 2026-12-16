@@ -33,8 +33,11 @@ MAX_PRICE = 1000
 # Whether a 31-NIGHT booking counts as "31 days or fewer" is ambiguous, so
 # listings are only ever labelled by what they ask: under 31, exactly 31 or
 # over 31 nights minimum. A minimum stay is a setting, not a contract, an
-# actual stay or a legal finding. Outside Catalonia this number has no legal
-# meaning, and 31+ is used there only as a common measurement threshold.
+# actual stay or a legal finding. During the snapshots this number had no
+# legal meaning outside Catalonia, so 31+ is used there only as a common
+# measurement threshold. Since 8 Oct 2026 (after the last snapshot) a national
+# rule requires temporary leases to run more than 31 days (LAU art. 9 bis,
+# added by RDL 29/2026).
 STAY_LINE_NIGHTS = 31
 
 # A host with this many listings or more is treated as professional.
@@ -55,7 +58,7 @@ CENTRAL_DISTRICTS = [
 # its jurisdiction and mechanism, because the same-sounding rule differs
 # between Catalonia and the rest of Spain. Texts were checked against the
 # official gazettes on LEVERS_AS_OF; "sources" are primary texts.
-LEVERS_AS_OF = "2026-10-22"
+LEVERS_AS_OF = "2026-12-16"
 OBSERVATION_WINDOW = ("2025-12-14", "2026-09-28")  # first and last snapshot dates
 
 POLICY_LEVERS = {
@@ -87,13 +90,18 @@ POLICY_LEVERS = {
             {
                 "label": "STC 64/2025 (BOE)",
                 "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7430",
-            }
+            },
+            {
+                "label": "Ajuntament de Barcelona: holiday lets",
+                "url": "https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/en/holiday-lets",
+            },
         ],
         "notes": (
-            "The 9 Nov 2028 date ends the regional transition. Barcelona's "
-            "council has said it does not plan to grant the new licences "
-            "(press reports from June 2024, not re-checked), so most licences "
-            "are expected to lapse. That is a stated policy, not a legal text."
+            "The 9 Nov 2028 date ends the regional transition. Barcelona City "
+            "Council states on its website that it has decided to withdraw all "
+            "tourist-flat licences in the city by 2028 (undated page, read 16 Dec "
+            "2026). That is a stated policy, not a legal text, and extensions "
+            "can still be requested."
         ),
         "data_limits": (
             "Which flats will obtain a licence or an extension, and what the "
@@ -113,12 +121,14 @@ POLICY_LEVERS = {
         "rule": (
             "In a declared stressed zone, a new housing lease cannot exceed "
             "the last rent of the previous five years (after its annual "
-            "update). Large landlords are limited by the reference-index "
-            "maximum instead (LAU art. 17.6 and 17.7)."
+            "update). For large landlords the reference-index maximum also "
+            "applies, so the rent must respect both limits (LAU art. 17.6 "
+            "and 17.7)."
         ),
         "exceptions": [
-            "Up to +10% over the previous rent when the flat was recently "
-            "renovated or improved, or the lease runs 10 years or more.",
+            "Up to +10% over the previous rent in the cases the law lists: "
+            "rehabilitation, energy-saving or accessibility works finished in "
+            "the previous two years, or a lease of 10 years or more.",
             "A flat with no lease in the last five years is limited by the "
             "index only where the ministry's resolution for that zone says so.",
         ],
@@ -126,9 +136,10 @@ POLICY_LEVERS = {
         "applies_from": "2024-03-16",
         "deadline": None,
         "status": (
-            "In force. The zone is valid for 3 years from 16 Mar 2024 and has "
-            "been extended for 118 municipalities by Resolució TER/3739/2026 "
-            "(DOGC 19 Oct 2026)."
+            "In force. The zone was valid for 3 years from 16 Mar 2024. "
+            "Resolució TER/3739/2026 (DOGC 19 Oct 2026) extends it for one more "
+            "year in 118 municipalities, Barcelona included; the ministry "
+            "published the extension in the BOE on 9 Dec 2026."
         ),
         "status_checked_on": LEVERS_AS_OF,
         "sources": [
@@ -140,10 +151,15 @@ POLICY_LEVERS = {
                 "label": "Zone declaration summary (BOE-A-2024-5214)",
                 "url": "https://www.boe.es/boe/dias/2024/03/15/pdfs/BOE-A-2024-5214.pdf",
             },
+            {
+                "label": "Zone extension (BOE-A-2026-25915)",
+                "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25915",
+            },
         ],
         "notes": (
-            "Barcelona is on the Generalitat's technical list for the "
-            "extension; the extension's end date was not checked."
+            "Since 8 Oct 2026 (after the last snapshot), RDL 29/2026 has "
+            "also limited the rents of successive temporary leases and of "
+            "room-by-room lets (LAU art. 17.8 and 17.9)."
         ),
         "data_limits": (
             "Whether the limit caused any change. The average rent moves with "
@@ -274,23 +290,30 @@ POLICY_LEVERS = {
 # explanation of anything in the data.
 POST_OBSERVATION_DEVELOPMENTS = [
     {
-        "date": "2026-10-07",
+        "date": "2026-10-08",  # in force; published 7 Oct
         "title": "Real Decreto-ley 29/2026: national housing decree",
         "summary": (
             "Amends the national tenancy law (LAU) on temporary and room "
             "rentals: a temporary lease needs a real, provable reason for the "
             "tenant to live away from their habitual home and must run more "
             "than 31 days and, as a rule, no more than 12 months; in stressed "
-            "zones the rent limits of LAU art. 17 apply to it. It also caps "
-            "annual rent updates at 2% until 31 Dec 2027."
+            "zones the rent limits of LAU art. 17 apply to it. Until 31 Dec "
+            "2027, rents above the reference-index maximum cannot rise, and "
+            "other updates follow what the parties agree, at most 2% if they "
+            "do not agree. Rental ads must show the unit's identification "
+            "code where there is one. It also lets councils add a property-tax "
+            "(IBI) surcharge on homes for tourist use, and applies the reduced "
+            "10% VAT to furnished lets of up to 30 nights."
         ),
         "note": (
-            "Published after every snapshot used here, so it cannot explain "
-            "any change in the data. A decree-law must be validated by "
-            "Congress within 30 days; with the Cortes dissolved, the vote fell "
-            "to the Diputación Permanente, scheduled for 12 Nov 2026. "
-            "Validated by the Diputación Permanente on 12 Nov 2026. Summary read from the BOE text "
-            "(BOE-A-2026-20823, 7 Oct 2026)."
+            "In force from 8 Oct 2026, after every snapshot used here, so it "
+            "cannot explain any change in the data. With the Cortes dissolved, "
+            "the Diputación Permanente validated it on 12 Nov 2026 "
+            "(BOE-A-2026-23755, 13 Nov 2026). On 22 Oct 2026 the consumer "
+            "affairs ministry asked two platforms to remove 8,318 listings, "
+            "6,523 of them in the city of Madrid, that were advertised as "
+            "seasonal but could be booked for fewer than 31 days. Summary read "
+            "from the BOE text (BOE-A-2026-20823, 7 Oct 2026)."
         ),
         "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20823",
         "label": "Real Decreto-ley 29/2026",
@@ -298,6 +321,19 @@ POST_OBSERVATION_DEVELOPMENTS = [
         "law": "Real Decreto-ley 29/2026, de 6 de octubre (BOE 7 Oct 2026) · Spain",
     }
 ]
+
+# The Supreme Court annulled the state register of short-term lets created by
+# RD 1312/2024 (the "national registration number" in Airbnb's licence field),
+# keeping the digital one-stop window and the platforms' data duties.
+NATIONAL_REGISTER_RULING = {
+    "date": "2026-05-21",
+    "ruling": "STS 620/2026",
+    "url": (
+        "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/"
+        "El-Tribunal-Supremo-anula-el-Registro-Unico-de-arrendamientos-de-corta-duracion-por-"
+        "considerar-que-el-Estado-carece-de-competencia-para-su-creacion"
+    ),
+}
 
 # Dated events that frame the snapshot. Context only, not analysed.
 CONTEXT_EVENTS = {
@@ -328,9 +364,10 @@ LEVER_I18N = {
                 "inconstitucionalidad se desestimó por completo (STC 64/2025, 13 mar. 2025)."
             ),
             "notes": (
-                "El 9 nov. 2028 termina la transición autonómica. El Ayuntamiento de Barcelona ha dicho "
-                "que no prevé conceder las nuevas licencias (prensa de junio de 2024, no reverificada), así "
-                "que se espera que la mayoría de licencias caduquen. Es una política anunciada, no un texto legal."
+                "El 9 de noviembre de 2028 termina la transición autonómica. El Ayuntamiento de Barcelona "
+                "dice en su web que ha decidido retirar todas las licencias de vivienda turística de la ciudad "
+                "antes de 2028 (página sin fecha, consultada el 16 de diciembre de 2026). Es una política "
+                "anunciada, no un texto legal, y se pueden seguir pidiendo prórrogas."
             ),
             "data_limits": (
                 "Qué viviendas obtendrán una licencia o una prórroga, y en qué se convertirán las demás "
@@ -356,9 +393,10 @@ LEVER_I18N = {
                 "d'inconstitucionalitat es va desestimar íntegrament (STC 64/2025, 13 març 2025)."
             ),
             "notes": (
-                "El 9 nov. 2028 acaba la transició autonòmica. L'Ajuntament de Barcelona ha dit que no "
-                "preveu concedir les noves llicències (premsa del juny del 2024, no reverificada), de manera "
-                "que s'espera que la majoria de llicències caduquin. És una política anunciada, no un text legal."
+                "El 9 de novembre de 2028 acaba la transició autonòmica. L'Ajuntament de Barcelona diu al "
+                "seu web que ha decidit retirar totes les llicències d'habitatge d'ús turístic de la ciutat "
+                "abans del 2028 (pàgina sense data, consultada el 16 de desembre de 2026). És una política "
+                "anunciada, no un text legal, i encara es poden demanar pròrrogues."
             ),
             "data_limits": (
                 "Quins habitatges obtindran una llicència o una pròrroga, i què esdevindran els altres "
@@ -376,22 +414,25 @@ LEVER_I18N = {
             "rule": (
                 "En una zona tensionada declarada, un nuevo contrato de alquiler de vivienda no puede "
                 "superar la última renta de los cinco años anteriores (tras su actualización anual). A los "
-                "grandes tenedores se les aplica en su lugar el máximo del índice de referencia "
-                "(LAU art. 17.6 y 17.7)."
+                "grandes tenedores también se les aplica el máximo del índice de referencia, así que la renta "
+                "debe respetar los dos límites (LAU art. 17.6 y 17.7)."
             ),
             "exceptions": [
-                "Hasta un 10 % más sobre la renta anterior si la vivienda se ha rehabilitado o mejorado "
-                "recientemente, o si el contrato dura 10 años o más.",
+                "Hasta un 10 % más sobre la renta anterior en los casos que fija la ley: obras de "
+                "rehabilitación, ahorro energético o accesibilidad terminadas en los dos años anteriores, "
+                "o un contrato de 10 años o más.",
                 "Una vivienda sin contrato en los últimos cinco años solo queda limitada por el índice "
                 "cuando así lo dice la resolución del ministerio para esa zona.",
             ],
             "status": (
-                "Vigente. La zona es válida durante 3 años desde el 16 mar. 2024 y se ha prorrogado para "
-                "118 municipios mediante la Resolució TER/3739/2026 (DOGC 19 oct. 2026)."
+                "Vigente. La zona era válida durante 3 años desde el 16 de marzo de 2024. La Resolució "
+                "TER/3739/2026 (DOGC 19 oct. 2026) la prorroga un año más en 118 municipios, Barcelona "
+                "incluida; el ministerio publicó la prórroga en el BOE el 9 de diciembre de 2026."
             ),
             "notes": (
-                "Barcelona está en la lista técnica de la Generalitat para la prórroga; no se ha "
-                "comprobado la fecha de fin de la prórroga."
+                "Desde el 8 de octubre de 2026 (después de la última captura), el RDL 29/2026 también "
+                "limita la renta de los contratos de temporada sucesivos y de los alquileres por "
+                "habitaciones (LAU art. 17.8 y 17.9)."
             ),
             "data_limits": (
                 "Si el límite causó algún cambio. La renta media se mueve con el tipo de pisos alquilados, "
@@ -406,22 +447,25 @@ LEVER_I18N = {
             "rule": (
                 "En una àrea de mercat residencial tens declarada, un nou contracte de lloguer d'habitatge "
                 "no pot superar l'última renda dels cinc anys anteriors (després de l'actualització anual). "
-                "Als grans tenidors se'ls aplica en canvi el màxim de l'índex de referència "
-                "(LAU art. 17.6 i 17.7)."
+                "Als grans tenidors també se'ls aplica el màxim de l'índex de referència, de manera que la "
+                "renda ha de respectar tots dos límits (LAU art. 17.6 i 17.7)."
             ),
             "exceptions": [
-                "Fins a un 10 % més sobre la renda anterior si l'habitatge s'ha rehabilitat o millorat "
-                "recentment, o si el contracte dura 10 anys o més.",
+                "Fins a un 10 % més sobre la renda anterior en els casos que fixa la llei: obres de "
+                "rehabilitació, estalvi energètic o accessibilitat acabades en els dos anys anteriors, "
+                "o un contracte de 10 anys o més.",
                 "Un habitatge sense contracte els últims cinc anys només queda limitat per l'índex quan "
                 "així ho diu la resolució del ministeri per a aquella àrea.",
             ],
             "status": (
-                "Vigent. L'àrea és vàlida durant 3 anys des del 16 març 2024 i s'ha prorrogat per a "
-                "118 municipis mitjançant la Resolució TER/3739/2026 (DOGC 19 oct. 2026)."
+                "Vigent. L'àrea era vàlida durant 3 anys des del 16 de març de 2024. La Resolució "
+                "TER/3739/2026 (DOGC 19 oct. 2026) la prorroga un any més en 118 municipis, Barcelona "
+                "inclosa; el ministeri va publicar la pròrroga al BOE el 9 de desembre de 2026."
             ),
             "notes": (
-                "Barcelona és a la llista tècnica de la Generalitat per a la pròrroga; no s'ha comprovat "
-                "la data de fi de la pròrroga."
+                "Des del 8 d'octubre de 2026 (després de l'última captura), el RDL 29/2026 també limita "
+                "la renda dels contractes de temporada successius i dels lloguers per habitacions "
+                "(LAU art. 17.8 i 17.9)."
             ),
             "data_limits": (
                 "Si el límit va causar algun canvi. La renda mitjana es mou amb el tipus de pisos llogats, "
@@ -570,7 +614,7 @@ for _key, _texts in LEVER_I18N.items():
     POLICY_LEVERS[_key]["i18n"] = _texts
 
 LATER_I18N = {
-    "2026-10-07": {
+    "2026-10-08": {
         "es": {
             "title": "Real Decreto-ley 29/2026: decreto estatal de vivienda",
             "summary": (
@@ -578,15 +622,20 @@ LATER_I18N = {
                 "habitaciones: un contrato de temporada necesita una causa real y acreditable por la que el "
                 "inquilino viva fuera de su vivienda habitual, y debe durar más de 31 días y, como regla "
                 "general, no más de 12 meses; en zonas tensionadas se le aplican los límites de renta del "
-                "art. 17 de la LAU. También limita las actualizaciones anuales de la renta al 2 % hasta el "
-                "31 dic. 2027."
+                "art. 17 de la LAU. Hasta el 31 de diciembre de 2027, las rentas que superan el máximo del "
+                "índice de referencia no pueden subir, y las demás actualizaciones siguen lo que pacten las "
+                "partes, con un máximo del 2 % si no hay acuerdo. Los anuncios de alquiler deben mostrar el "
+                "código identificativo de la vivienda cuando lo haya. También permite a los ayuntamientos "
+                "aplicar un recargo en el IBI a las viviendas de uso turístico y aplica el IVA reducido del "
+                "10 % a los alquileres amueblados de hasta 30 noches."
             ),
             "note": (
-                "Publicado después de todas las capturas usadas aquí, así que no puede explicar ningún "
-                "cambio en los datos. Un real decreto-ley debe convalidarse en el Congreso en 30 días; con "
-                "las Cortes disueltas, la votación correspondía a la Diputación Permanente, prevista para el "
-                "12 nov. 2026. Convalidado por la Diputación Permanente el 12 nov. 2026. Resumen leído del texto del BOE "
-                "(BOE-A-2026-20823, 7 oct. 2026)."
+                "En vigor desde el 8 de octubre de 2026, después de todas las capturas usadas aquí, así que "
+                "no puede explicar ningún cambio en los datos. Con las Cortes disueltas, la Diputación "
+                "Permanente lo convalidó el 12 de noviembre de 2026 (BOE-A-2026-23755, 13 nov. 2026). El 22 "
+                "de octubre de 2026, el Ministerio de Consumo pidió a dos plataformas retirar 8.318 anuncios, "
+                "6.523 de ellos en la ciudad de Madrid, que se anunciaban como de temporada pero se podían "
+                "reservar por menos de 31 días. Resumen leído del texto del BOE (BOE-A-2026-20823, 7 oct. 2026)."
             ),
         },
         "ca": {
@@ -596,14 +645,20 @@ LATER_I18N = {
                 "habitacions: un contracte de temporada necessita una causa real i acreditable per la qual "
                 "l'inquilí visqui fora del seu habitatge habitual, i ha de durar més de 31 dies i, com a regla "
                 "general, no més de 12 mesos; a les àrees tenses s'hi apliquen els límits de renda de l'art. 17 "
-                "de la LAU. També limita les actualitzacions anuals de la renda al 2 % fins al 31 des. 2027."
+                "de la LAU. Fins al 31 de desembre de 2027, les rendes que superen el màxim de l'índex de "
+                "referència no poden pujar, i les altres actualitzacions segueixen el que pactin les parts, "
+                "amb un màxim del 2 % si no hi ha acord. Els anuncis de lloguer han de mostrar el codi "
+                "identificatiu de l'habitatge quan n'hi hagi. També permet als ajuntaments aplicar un recàrrec "
+                "a l'IBI als habitatges d'ús turístic i aplica l'IVA reduït del 10 % als lloguers moblats de "
+                "fins a 30 nits."
             ),
             "note": (
-                "Publicat després de totes les captures que s'usen aquí, de manera que no pot explicar cap "
-                "canvi en les dades. Un reial decret llei s'ha de convalidar al Congrés en 30 dies; amb les "
-                "Corts dissoltes, la votació corresponia a la Diputació Permanent, prevista per al "
-                "12 nov. 2026. Convalidat per la Diputació Permanent el 12 nov. 2026. Resum llegit del text del BOE "
-                "(BOE-A-2026-20823, 7 oct. 2026)."
+                "En vigor des del 8 d'octubre de 2026, després de totes les captures que s'usen aquí, de "
+                "manera que no pot explicar cap canvi en les dades. Amb les Corts dissoltes, la Diputació "
+                "Permanent el va convalidar el 12 de novembre de 2026 (BOE-A-2026-23755, 13 nov. 2026). El 22 "
+                "d'octubre de 2026, el Ministeri de Consum va demanar a dues plataformes que retiressin 8.318 "
+                "anuncis, 6.523 dels quals a la ciutat de Madrid, que s'anunciaven com de temporada però es "
+                "podien reservar per menys de 31 dies. Resum llegit del text del BOE (BOE-A-2026-20823, 7 oct. 2026)."
             ),
         },
     },

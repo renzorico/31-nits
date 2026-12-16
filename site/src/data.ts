@@ -64,6 +64,7 @@ export interface Meta {
   observation_window: [string, string];
   post_observation_developments: LaterDevelopment[];
   context_events: Record<string, string>;
+  national_register_ruling: { date: string; ruling: string; url: string };
   stay_line_nights: number;
   professional_min: number;
   author: string;

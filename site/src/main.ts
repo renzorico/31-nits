@@ -128,7 +128,7 @@ async function main(): Promise<void> {
     safely("hosts", initHostsMap(hoods, neighbourhoods, cities, meta.professional_min)),
     safely("flows", initFlowsScreen(transitions, line)),
     safely("gap", initGapScreen(cities, line)),
-    safely("licences", initLicences(trends)),
+    safely("licences", initLicences(trends, meta.national_register_ruling)),
     safely("register", initRegisterScreen(register, meta.policy_levers.tourist_licence_phase_out)),
     safely("rents", initRents(rents, meta)),
     safely("rules", initRules({ meta, register, rents, trends, cities })),

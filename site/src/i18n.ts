@@ -189,7 +189,7 @@ interface Strings {
     groups: Record<"tourist_flat" | "hotel" | "exempt_seasonal" | "other" | "missing", string>;
     title: (firstMissing: string, firstMonth: string, lastMissing: string, lastMonth: string, seasonal: string) => string;
     sub: (seasonalFirst: string, before: string | null) => string;
-    how: string;
+    how: (annulled: string, ruling: string) => string;
     row: (month: string, n: string) => string;
     tip: (label: string, n: string, total: string, p: string, month: string) => string;
     aria: string;
@@ -298,7 +298,7 @@ const en: Strings = {
     sub: (line, n31, n32) =>
       `Each bar is the share of a city's Airbnb listings with open dates that ask for that minimum stay. In Catalonia a tourist stay is ${line} days or fewer, and ${n31} Barcelona listings ask exactly ${line} nights while ${n32} ask ${line + 1}. The four other cities, drawn on the same scale, have no such wall.`,
     how: (snapshot, line, folded) =>
-      `Latest snapshot per city (Barcelona ${snapshot}). A minimum stay is a setting the host chooses: it is not how long guests stay, and not a legal finding. Whether a ${line}-night booking counts as "${line} days or fewer" is ambiguous, so exactly ${line} has its own colour. Minimum stays of ${folded} nights or more are grouped in the last bar. Outside Catalonia ${line} nights has no legal meaning and is only a common yardstick.`,
+      `Latest snapshot per city (Barcelona ${snapshot}). A minimum stay is a setting the host chooses: it is not how long guests stay, and not a legal finding. Whether a ${line}-night booking counts as "${line} days or fewer" is ambiguous, so exactly ${line} has its own colour. Minimum stays of ${folded} nights or more are grouped in the last bar. During these snapshots ${line} nights had no legal meaning outside Catalonia, so there it is only a common yardstick; since 8 Oct 2026 a national rule (RDL 29/2026) requires temporary leases to run more than ${line} days.`,
     lineWide: (line) => `Catalan tourist-stay limit: ${line} days or fewer`,
     lineNarrow: (line) => `tourist stay: ${line} days or fewer`,
     askPlus: (p, line) => `${p} ask ${line}+`,
@@ -366,7 +366,7 @@ const en: Strings = {
     title: (fm, fmo, lm, lmo, seasonal) => `Listings with an empty licence field fell from ${fm} to ${lm} between ${fmo} and ${lmo}; ${seasonal} now say “exempt: seasonal rental”.`,
     sub: (first, before) =>
       `Airbnb asks Barcelona hosts for a licence number. Each bar splits one quarter's listings with open dates by what that field shows. The “exempt: seasonal rental” answer first appears in ${first}${before ? `; it was not in the ${before} data, so its rise is partly a change in Airbnb's form` : ""}.`,
-    how: "The field is filled in by hosts and is not checked against any register here. A HUT number shown only inside the national registration code counts as a tourist-flat licence; the next screen does that for tourist-flat numbers. A missing or unmatched number is not proof that a listing breaks a rule, and seasonal lets need no tourist licence.",
+    how: (annulled, ruling) => `The field is filled in by hosts and is not checked against any register here; the next screen does that for tourist-flat numbers. A HUT number shown only inside the national registration code counts as a tourist-flat licence. That national code comes from a state register the Supreme Court annulled on ${annulled} (${ruling}); listings kept showing it afterwards, and the Catalan register is unaffected. A missing or unmatched number is not proof that a listing breaks a rule, and seasonal lets need no tourist licence.`,
     row: (m, n) => `${m} · ${n} listings`,
     tip: (l, n, t, p, m) => `<b>${l}</b>${n} of ${t} listings (${p}), ${m}`,
     aria: "Stacked bars per quarter of what Barcelona listings show in the licence field.",
@@ -376,7 +376,7 @@ const en: Strings = {
     sub: (f, fq, l, lq, numbers, deadline, days) =>
       `The city's register has barely moved: ${f} records in ${fq}, ${l} in ${lq} (${numbers} distinct licence numbers).${deadline ? ` Under a 2023 Catalan decree these flats need an urban-planning licence by ${deadline} or must stop operating as tourist flats${days ? `: ${days} days from today` : ""}.` : ""}`,
     how: (q, s, found) =>
-      `Each bar compares one snapshot with the nearest published register quarter (latest: ${s} against ${q}). The green part is the share of the register's licence numbers shown on at least one listing with open dates. ${found} of the numbers listings display exist in the register. A match shows the number exists; it does not show the listing is that flat. A number not shown is not an empty flat: it may let on other platforms, directly, or not at all. Owners can ask for one extension of up to five years. The council has said (June 2024 press reports) that it does not plan to grant the new licences; that is a stated policy, not a legal text.`,
+      `Each bar compares one snapshot with the nearest published register quarter (latest: ${s} against ${q}). The green part is the share of the register's licence numbers shown on at least one listing with open dates. ${found} of the numbers listings display exist in the register. A match shows the number exists; it does not show the listing is that flat. A number not shown is not an empty flat: it may let on other platforms, directly, or not at all. Owners can ask for one extension of up to five years. The city council states on its website that it has decided to withdraw all tourist-flat licences by 2028; that is a stated policy, not a legal text.`,
     vs: (q) => `register ${q}`,
     vsWord: "register",
     tip: (m, n, all, q, p) => `<b>${m}</b>${n} of ${all} licence numbers in the ${q} register (${p}) are shown on a listing with open dates`,
@@ -489,7 +489,7 @@ const es: Strings = {
     sub: (line, n31, n32) =>
       `Cada barra es la proporción de anuncios de Airbnb con fechas disponibles que piden esa estancia mínima. En Cataluña una estancia turística es de ${line} días o menos, y ${n31} anuncios de Barcelona piden exactamente ${line} noches, mientras que ${n32} piden ${line + 1}. Las otras cuatro ciudades, a la misma escala, no tienen ese muro.`,
     how: (snapshot, line, folded) =>
-      `Última captura de cada ciudad (Barcelona: ${snapshot}). La estancia mínima es un ajuste que elige el anfitrión: no es lo que duran las estancias ni una valoración legal. No está claro si una reserva de ${line} noches cuenta como «${line} días o menos», por eso «exactamente ${line}» tiene su propio color. Las estancias mínimas de ${folded} noches o más se agrupan en la última barra. Fuera de Cataluña, ${line} noches no tiene significado legal y se usa solo como referencia común.`,
+      `Última captura de cada ciudad (Barcelona: ${snapshot}). La estancia mínima es un ajuste que elige el anfitrión: no es lo que duran las estancias ni una valoración legal. No está claro si una reserva de ${line} noches cuenta como «${line} días o menos», por eso «exactamente ${line}» tiene su propio color. Las estancias mínimas de ${folded} noches o más se agrupan en la última barra. Durante estas capturas, ${line} noches no tenía significado legal fuera de Cataluña, así que allí se usa solo como referencia común; desde el 8 de octubre de 2026 una norma estatal (RDL 29/2026) exige que los contratos de temporada duren más de ${line} días.`,
     lineWide: (line) => `Límite catalán de estancia turística: ${line} días o menos`,
     lineNarrow: (line) => `estancia turística: ${line} días o menos`,
     askPlus: (p, line) => `${p} piden ${line}+`,
@@ -557,7 +557,7 @@ const es: Strings = {
     title: (fm, fmo, lm, lmo, seasonal) => `Los anuncios con el campo de licencia vacío bajaron del ${fm} al ${lm} entre ${fmo} y ${lmo}; el ${seasonal} dice ahora «exento: alquiler de temporada».`,
     sub: (first, before) =>
       `Airbnb pide a los anfitriones de Barcelona un número de licencia. Cada barra reparte los anuncios con fechas disponibles de un trimestre según lo que muestra ese campo. La respuesta «exento: alquiler de temporada» aparece por primera vez en ${first}${before ? `; no estaba en los datos de ${before}, así que su aumento se debe en parte a un cambio en el formulario de Airbnb` : ""}.`,
-    how: "El campo lo rellenan los anfitriones y aquí no se contrasta con ningún registro. Un número HUT que solo aparece dentro del código del registro nacional cuenta como licencia de vivienda turística; la siguiente pantalla lo hace con los números de vivienda turística. Un número ausente o que no coincide no prueba que un anuncio incumpla ninguna norma, y los alquileres de temporada no necesitan licencia turística.",
+    how: (annulled, ruling) => `El campo lo rellenan los anfitriones y aquí no se contrasta con ningún registro; la siguiente pantalla lo hace con los números de vivienda turística. Un número HUT que solo aparece dentro del código del registro nacional cuenta como licencia de vivienda turística. Ese código nacional procede de un registro estatal que el Tribunal Supremo anuló el ${annulled} (${ruling}); los anuncios lo siguieron mostrando después, y el registro catalán no se ve afectado. Un número ausente o que no coincide no prueba que un anuncio incumpla ninguna norma, y los alquileres de temporada no necesitan licencia turística.`,
     row: (m, n) => `${m} · ${n} anuncios`,
     tip: (l, n, t, p, m) => `<b>${l}</b>${n} de ${t} anuncios (${p}), ${m}`,
     aria: "Barras apiladas por trimestre de lo que muestran los anuncios de Barcelona en el campo de licencia.",
@@ -567,7 +567,7 @@ const es: Strings = {
     sub: (f, fq, l, lq, numbers, deadline, days) =>
       `El registro de la ciudad apenas se ha movido: ${f} registros en el ${fq} y ${l} en el ${lq} (${numbers} números de licencia distintos).${deadline ? ` Según un decreto catalán de 2023, estas viviendas necesitan una licencia urbanística antes del ${deadline} o deben dejar de funcionar como viviendas turísticas${days ? `: quedan ${days} días` : ""}.` : ""}`,
     how: (q, s, found) =>
-      `Cada barra compara una captura con el trimestre del registro publicado más cercano (la última: ${s} con el ${q}). La parte verde es la proporción de números de licencia del registro que aparecen en al menos un anuncio con fechas disponibles. El ${found} de los números que muestran los anuncios existe en el registro. Una coincidencia muestra que el número existe, no que el anuncio sea esa vivienda. Un número que no aparece no es un piso vacío: puede alquilarse en otras plataformas, directamente o no alquilarse. Los propietarios pueden pedir una única prórroga de hasta cinco años. El Ayuntamiento ha dicho (prensa de junio de 2024) que no prevé conceder las nuevas licencias; es una política anunciada, no un texto legal.`,
+      `Cada barra compara una captura con el trimestre del registro publicado más cercano (la última: ${s} con el ${q}). La parte verde es la proporción de números de licencia del registro que aparecen en al menos un anuncio con fechas disponibles. El ${found} de los números que muestran los anuncios existe en el registro. Una coincidencia muestra que el número existe, no que el anuncio sea esa vivienda. Un número que no aparece no es un piso vacío: puede alquilarse en otras plataformas, directamente o no alquilarse. Los propietarios pueden pedir una única prórroga de hasta cinco años. El Ayuntamiento dice en su web que ha decidido retirar todas las licencias de vivienda turística antes de 2028; es una política anunciada, no un texto legal.`,
     vs: (q) => `registro ${q}`,
     vsWord: "registro",
     tip: (m, n, all, q, p) => `<b>${m}</b>${n} de ${all} números de licencia del registro del ${q} (${p}) aparecen en un anuncio con fechas disponibles`,
@@ -680,7 +680,7 @@ const ca: Strings = {
     sub: (line, n31, n32) =>
       `Cada barra és la proporció d'anuncis d'Airbnb amb dates disponibles que demanen aquella estada mínima. A Catalunya una estada turística és de ${line} dies o menys, i ${n31} anuncis de Barcelona demanen exactament ${line} nits, mentre que ${n32} en demanen ${line + 1}. Les altres quatre ciutats, a la mateixa escala, no tenen aquest mur.`,
     how: (snapshot, line, folded) =>
-      `Darrera captura de cada ciutat (Barcelona: ${snapshot}). L'estada mínima és un ajust que tria l'amfitrió: no és el que duren les estades ni una valoració legal. No és clar si una reserva de ${line} nits compta com a «${line} dies o menys», per això «exactament ${line}» té un color propi. Les estades mínimes de ${folded} nits o més s'agrupen a l'última barra. Fora de Catalunya, ${line} nits no té cap significat legal i s'usa només com a referència comuna.`,
+      `Darrera captura de cada ciutat (Barcelona: ${snapshot}). L'estada mínima és un ajust que tria l'amfitrió: no és el que duren les estades ni una valoració legal. No és clar si una reserva de ${line} nits compta com a «${line} dies o menys», per això «exactament ${line}» té un color propi. Les estades mínimes de ${folded} nits o més s'agrupen a l'última barra. Durant aquestes captures, ${line} nits no tenia cap significat legal fora de Catalunya, de manera que allà s'usa només com a referència comuna; des del 8 d'octubre de 2026 una norma estatal (RDL 29/2026) exigeix que els contractes de temporada durin més de ${line} dies.`,
     lineWide: (line) => `Límit català d'estada turística: ${line} dies o menys`,
     lineNarrow: (line) => `estada turística: ${line} dies o menys`,
     askPlus: (p, line) => `${p} en demanen ${line}+`,
@@ -748,7 +748,7 @@ const ca: Strings = {
     title: (fm, fmo, lm, lmo, seasonal) => `Els anuncis amb el camp de llicència buit van baixar del ${fm} al ${lm} entre el ${fmo} i el ${lmo}; el ${seasonal} diu ara «exempt: lloguer de temporada».`,
     sub: (first, before) =>
       `Airbnb demana als amfitrions de Barcelona un número de llicència. Cada barra reparteix els anuncis amb dates disponibles d'un trimestre segons el que mostra aquest camp. La resposta «exempt: lloguer de temporada» apareix per primer cop el ${first}${before ? `; no era a les dades del ${before}, de manera que el seu augment es deu en part a un canvi al formulari d'Airbnb` : ""}.`,
-    how: "El camp l'omplen els amfitrions i aquí no es contrasta amb cap registre. Un número HUT que només apareix dins del codi del registre nacional compta com a llicència d'habitatge d'ús turístic; la pantalla següent ho fa amb els números d'habitatge d'ús turístic. Un número absent o que no coincideix no prova que un anunci incompleixi cap norma, i els lloguers de temporada no necessiten llicència turística.",
+    how: (annulled, ruling) => `El camp l'omplen els amfitrions i aquí no es contrasta amb cap registre; la pantalla següent ho fa amb els números d'habitatge d'ús turístic. Un número HUT que només apareix dins del codi del registre nacional compta com a llicència d'habitatge d'ús turístic. Aquest codi nacional prové d'un registre estatal que el Tribunal Suprem va anul·lar el ${annulled} (${ruling}); els anuncis el van continuar mostrant després, i el registre català no queda afectat. Un número absent o que no coincideix no prova que un anunci incompleixi cap norma, i els lloguers de temporada no necessiten llicència turística.`,
     row: (m, n) => `${m} · ${n} anuncis`,
     tip: (l, n, t, p, m) => `<b>${l}</b>${n} de ${t} anuncis (${p}), ${m}`,
     aria: "Barres apilades per trimestre del que mostren els anuncis de Barcelona al camp de llicència.",
@@ -758,7 +758,7 @@ const ca: Strings = {
     sub: (f, fq, l, lq, numbers, deadline, days) =>
       `El registre de la ciutat gairebé no s'ha mogut: ${f} registres el ${fq} i ${l} el ${lq} (${numbers} números de llicència diferents).${deadline ? ` Segons un decret català del 2023, aquests habitatges necessiten una llicència urbanística abans del ${deadline} o han de deixar de funcionar com a habitatges d'ús turístic${days ? `: en queden ${days} dies` : ""}.` : ""}`,
     how: (q, s, found) =>
-      `Cada barra compara una captura amb el trimestre del registre publicat més proper (la darrera: ${s} amb el ${q}). La part verda és la proporció de números de llicència del registre que apareixen en almenys un anunci amb dates disponibles. El ${found} dels números que mostren els anuncis existeix al registre. Una coincidència mostra que el número existeix, no que l'anunci sigui aquell habitatge. Un número que no apareix no és un pis buit: es pot llogar en altres plataformes, directament o no llogar-se. Els propietaris poden demanar una única pròrroga de fins a cinc anys. L'Ajuntament ha dit (premsa del juny del 2024) que no preveu concedir les noves llicències; és una política anunciada, no un text legal.`,
+      `Cada barra compara una captura amb el trimestre del registre publicat més proper (la darrera: ${s} amb el ${q}). La part verda és la proporció de números de llicència del registre que apareixen en almenys un anunci amb dates disponibles. El ${found} dels números que mostren els anuncis existeix al registre. Una coincidència mostra que el número existeix, no que l'anunci sigui aquell habitatge. Un número que no apareix no és un pis buit: es pot llogar en altres plataformes, directament o no llogar-se. Els propietaris poden demanar una única pròrroga de fins a cinc anys. L'Ajuntament diu al seu web que ha decidit retirar totes les llicències d'habitatge d'ús turístic abans del 2028; és una política anunciada, no un text legal.`,
     vs: (q) => `registre ${q}`,
     vsWord: "registre",
     tip: (m, n, all, q, p) => `<b>${m}</b>${n} de ${all} números de llicència del registre del ${q} (${p}) apareixen en un anunci amb dates disponibles`,

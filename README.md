@@ -14,8 +14,8 @@ leases. Each housing rule is treated as a **policy lever**: what it says,
 what the data shows, and what the data cannot show. No verdicts, no party
 positions.
 
-Context: Spain holds an early general election on 29 Nov 2026 and municipal
-elections on 23 May 2027. The rules below sit at different levels (municipal
+Context: Spain held an early general election on 29 Nov 2026; municipal
+elections follow on 23 May 2027. The rules below sit at different levels (municipal
 planning and enforcement, Catalan regulation, state tenancy law), and neither
 election decides all of them.
 
@@ -112,21 +112,28 @@ month). The timing is shown; the cause is not.
 ## The rules checked against the data
 
 Selected rules, not every rule in force; texts checked against the official
-gazettes (BOE, DOGC) on 22 Oct 2026. Rules with the same purpose differ between
+gazettes (BOE, DOGC) on 16 Dec 2026. Rules with the same purpose differ between
 Catalonia and the rest of Spain, so each has its jurisdiction.
 
 | Rule | Where | What it says | What the data can show |
 |---|---|---|---|
 | Tourist-flat licence phase-out (Decret llei 3/2023; STC 64/2025) | Catalonia | Existing tourist flats (HUT) need an urban-planning licence by 9 Nov 2028 or must stop; one extension of up to 5 years can be requested | Who holds licensed listings, how listings match the register |
-| Rent limit in stressed zones (Ley 12/2023, LAU art. 17.6–7) | Barcelona's zone, from 16 Mar 2024, extended Oct 2026 | A new lease cannot exceed the last rent of the previous five years (+10% in listed cases); large landlords are limited by the reference index | The timing of rent changes, not their cause |
+| Rent limit in stressed zones (Ley 12/2023, LAU art. 17.6–7) | Barcelona's zone, from 16 Mar 2024, extended one more year (Oct 2026) | A new lease cannot exceed the last rent of the previous five years (+10% in listed cases); for large landlords the reference index also applies | The timing of rent changes, not their cause |
 | Limit extended to seasonal lets (Llei 11/2025; challenged, admitted 9 Jun 2026) | Catalonia, from 1 Jan 2026 | A seasonal let not for exclusively holiday or leisure use counts as a housing lease | Listings around the 31-night line, and how they changed after January |
 | Owners' vote on tourist use (Catalan Civil Code art. 553-26.2.a) | Catalonia (Barcelona) | Changing a community's statutes needs 4/5 of owners and 4/5 of shares | Nothing directly: no building-level data |
 | Owners' approval of tourist lets (LPH arts. 7.3 and 17.12, LO 1/2025) | Rest of Spain (Madrid, Valencia, Málaga, Sevilla), from 3 Apr 2025 | New tourist lets need prior approval, adopted by 3/5 of owners and shares | Nothing directly: no building-level data |
 
-After the data: Real Decreto-ley 29/2026 (published 7 Oct 2026) amends the
-national tenancy law on temporary and room rentals. It post-dates every
-snapshot, so it cannot explain any change here; its parliamentary validation was
-not checked.
+After the data: Real Decreto-ley 29/2026 (in force 8 Oct 2026) amends the
+national tenancy law on temporary and room rentals: a temporary lease must run
+more than 31 days, now in all of Spain. It post-dates every snapshot, so it
+cannot explain any change here. The Diputación Permanente validated it on
+12 Nov 2026 (BOE-A-2026-23755). On 22 Oct 2026 the consumer affairs ministry
+asked two platforms to remove 8,318 listings, mostly in Madrid, advertised as
+seasonal but bookable for under 31 days.
+
+During the data: the Supreme Court annulled the state register of short-term
+lets on 21 May 2026 (STS 620/2026). Its codes still appear in Airbnb's licence
+field afterwards; the site only uses them to find HUT numbers.
 
 All dates, law numbers and primary sources are in `src/config.py`
 (`POLICY_LEVERS`, `POST_OBSERVATION_DEVELOPMENTS`).

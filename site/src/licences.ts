@@ -1,9 +1,9 @@
 // What Barcelona listings show in Airbnb's licence field, per quarter.
 import * as d3 from "d3";
 
-import type { BarcelonaTrend } from "./data";
+import type { BarcelonaTrend, Meta } from "./data";
 import { T } from "./i18n";
-import { chartHeight, COLOURS, formatInt, freshSvg, insetOf, isWaiting, monthYear, MOTION_MS, pct, revealOnView, setLegend, setText, share, widthOf, withTip } from "./story";
+import { chartHeight, COLOURS, dayMonthYear, formatInt, freshSvg, insetOf, isWaiting, monthYear, MOTION_MS, pct, revealOnView, setLegend, setText, share, widthOf, withTip } from "./story";
 
 // Display groups, in stacking order; `dark` = use dark label text on this fill.
 const GROUPS = [
@@ -14,7 +14,7 @@ const GROUPS = [
   { key: "missing", colour: COLOURS.none, dark: true, codes: ["missing"] },
 ] as const;
 
-export function initLicences(trends: BarcelonaTrend[]): () => void {
+export function initLicences(trends: BarcelonaTrend[], ruling: Meta["national_register_ruling"]): () => void {
   const rows = trends.map((t) => {
     const total = d3.sum(Object.values(t.regional_licence));
     return { snapshot: t.snapshot, total, parts: GROUPS.map((g) => ({ ...g, value: d3.sum(g.codes, (c) => t.regional_licence[c] ?? 0) })) };
@@ -37,7 +37,7 @@ export function initLicences(trends: BarcelonaTrend[]): () => void {
     ),
   );
   setText("licences-sub", T.licences.sub(monthYear(firstSeasonal.snapshot), before ? monthYear(before.snapshot) : null));
-  setText("licences-how", T.licences.how);
+  setText("licences-how", T.licences.how(dayMonthYear(ruling.date), ruling.ruling));
   setLegend("licences-legend", GROUPS.map((g) => [T.licences.groups[g.key], g.colour]));
 
   const root = document.getElementById("licences-chart") as HTMLElement;
